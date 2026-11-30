@@ -73,12 +73,16 @@
       while (i < pts.length - 1 && pts[i + 1].y <= c) i++;
       var a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)];
       var t = b === a ? 0 : (c - a.y) / (b.y - a.y);
-      // rest with a row briefly, then glide over most of the way to the next one
-      var e = ease((t - 0.12) / 0.76);
+      // Rest with a row while the scroll guide walks its screen, then glide to the next.
+      // Wide screens: the phone stays in the middle of the view while it rests (the text
+      // beside it is sticky). Phones: it stays in its place in the row.
+      var wide = vw >= 900, r = wide ? 0.5 : 0.35;
+      var e = ease((t - r) / (1 - r - 0.05));
       var w = a.w + (b.w - a.w) * e;
       var arc = Math.sin(Math.PI * e);
       var dir = b.x - a.x > 20 ? 1 : (b.x - a.x < -20 ? -1 : 0);
-      var tg = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, s: (w / baseW) * (1 - 0.08 * arc) };
+      var y0 = wide && b !== a ? a.y + (b.y - a.y) * Math.max(0, Math.min(t, r)) : a.y;
+      var tg = { x: a.x + (b.x - a.x) * e, y: y0 + (b.y - y0) * e, s: (w / baseW) * (1 - 0.08 * arc) };
       if (vw < 900) {
         // phones: rows are stacked, so swing aside and shrink while passing the text
         var side = i % 2 ? -1 : 1;
@@ -88,6 +92,7 @@
       }
       tg.r = dir * arc * 7;
       tg.idx = e > 0.5 ? Math.min(i + 1, pts.length - 1) : i;
+      tg.rest = t < r && t >= 0 && b !== a ? [i, t / r] : null;
       return tg;
     }
 
@@ -130,6 +135,7 @@
       if (!moving) { pos.x = tg.x; pos.y = tg.y; pos.s = tg.s; pos.r = tg.r; }
       paint();
       show(tg.idx);
+      if (window.__flyRest) { if (tg.rest) window.__flyRest(tg.rest[0], tg.rest[1]); else window.__flyRest(null, -1); }
       if (moving) raf(frame); else { running = false; last = 0; }
     }
     function req() {
@@ -147,94 +153,85 @@
     req();
   }
 
-  /* ---- "What's this" dots on the app screens ---------------------------------
-         Tap a dot (or hover it with a mouse) and a note says what that part of the
-         screen is. The numbered list beside each phone opens the same dots. The
-         first time a row settles in view, its notes play one after another, so
-         people on phones see them without knowing to tap. */
-  function initHotspots() {
-    if (!$('.hs')) return;
-    // copies inside the travelling phone are for the eye; the originals stay for keyboards
-    $$('.traveller .hs').forEach(function (b) { b.tabIndex = -1; });
-    var touched = false, tour = null;
-    var trs = function () { return $$('.traveller .tr-screen'); };
-
-    // the screen showing slot n right now: the travelling phone's copy, or the slot itself
-    function screenOf(n) {
-      var t = trs();
-      if (root.classList.contains('travel-on') && t[n]) return t[n];
+  /* ---- Scroll guide: while the phone rests with a row, scrolling walks through
+         that screen part by part (a box with a tag on the phone, the matching line
+         lit in the list). The travelling phone reports where it is through
+         window.__flyRest(slot, t); without it, each row measures itself. ---------- */
+  function initGuide() {
+    var layersOf = function (n) {
+      // the layer showing slot n: the travelling phone's copy when it's on, else the slot's own
+      var tr = $$('.traveller .tr-screen');
+      if (root.classList.contains('travel-on') && tr[n]) return $('.gd-layer', tr[n]);
       var slot = $('.fly-slot[data-fly="' + n + '"]');
-      return slot && $('.phone-screen', slot);
-    }
-    function rowOf(n) {
-      var slot = $('.fly-slot[data-fly="' + n + '"]');
-      return slot && slot.closest('.fly-row');
-    }
-    function closeAll() {
-      $$('.hs.open').forEach(function (b) { b.classList.remove('open'); });
-      $$('.hs-list li.on').forEach(function (li) { li.classList.remove('on'); });
-    }
-    function open(n, k) {
-      closeAll();
-      var sc = screenOf(n), row = rowOf(n);
-      var b = sc && $('.hs[data-n="' + k + '"]', sc);
-      if (b) b.classList.add('open');
-      var li = row && $('.hs-list li[data-hs="' + k + '"]', row);
-      if (li) li.classList.add('on');
-    }
-    function stopTour() {
-      touched = true;
-      if (tour) { clearTimeout(tour); tour = null; }
-    }
-    function slotNumber(b) {
-      var tr = b.closest('.tr-screen');
-      if (tr) return trs().indexOf(tr);
-      var slot = b.closest('.fly-slot');
-      return slot ? +slot.dataset.fly : -1;
-    }
+      return slot && $('.gd-layer', slot);
+    };
+    var rows = {};
+    $$('.fly-row').forEach(function (row) {
+      var slot = $('.fly-slot', row), list = $('.hs-list', row);
+      if (!slot || !list || !$('.gd-layer', slot)) return;
+      var lay = $('.gd-layer', slot);
+      rows[slot.dataset.fly] = {
+        row: row, items: $$('li', list),
+        areas: lay.dataset.areas.split('|').map(function (a) { return a.split(',').map(Number); }),
+        labels: lay.dataset.labels.split('|'), cur: -2
+      };
+    });
+    if (!Object.keys(rows).length) return;
+    var active = null;
 
-    doc.addEventListener('click', function (e) {
-      var t = e.target;
-      var b = t.closest && t.closest('.hs');
-      if (!b) {
-        if (!(t.closest && t.closest('.hs-list'))) closeAll();
-        return;
+    function paint(n, k, fill) {
+      var R = rows[n];
+      if (active && active !== R) { clear(active); }
+      active = R;
+      var lay = layersOf(n);
+      if (!lay) return;
+      R.row.classList.add('guide-on');
+      if (R.cur !== k) {
+        var a = R.areas[k], box = $('.gd-box', lay), tag = $('.gd-tag', lay);
+        lay.classList.add('on');
+        box.style.left = (a[0] / 390 * 100) + '%'; box.style.top = (a[1] / 844 * 100) + '%';
+        box.style.width = (a[2] / 390 * 100) + '%'; box.style.height = (a[3] / 844 * 100) + '%';
+        $('.gd-n', lay).textContent = k + 1;
+        $('.gd-t', lay).textContent = R.labels[k];
+        tag.classList.toggle('below', a[1] < 60);
+        tag.classList.remove('swap'); void tag.offsetWidth; tag.classList.add('swap');
+        R.items.forEach(function (li, i) { li.classList.toggle('on', i === k); });
+        R.cur = k;
       }
-      stopTour();
-      var was = b.classList.contains('open');
-      if (was) closeAll(); else open(slotNumber(b), b.dataset.n);
-    });
-    $$('.hs-list li').forEach(function (li) {
-      var row = li.closest('.fly-row'), slot = row && $('.fly-slot', row);
-      if (!slot) return;
-      var n = +slot.dataset.fly;
-      function on() { stopTour(); open(n, li.dataset.hs); }
-      li.addEventListener('mouseenter', on);
-      li.addEventListener('click', on);
-      li.addEventListener('mouseleave', closeAll);
-    });
+      var li = R.items[k];
+      if (li) li.style.setProperty('--fill', fill.toFixed(3));
+    }
+    function clear(R) {
+      R.row.classList.remove('guide-on');
+      R.items.forEach(function (li) { li.classList.remove('on'); });
+      $$('.gd-layer.on').forEach(function (l) { l.classList.remove('on'); });
+      R.cur = -2;
+    }
+    function rest(n, t) {
+      // t: 0..1 through the time the phone rests with row n; -1 when it's moving or elsewhere
+      var R = rows[n];
+      if (!R || t < 0) { if (active) { clear(active); active = null; } return; }
+      var count = R.areas.length, x = Math.min(count - 1e-6, Math.max(0, t) * count);
+      paint(n, Math.floor(x), x - Math.floor(x));
+    }
+    window.__flyRest = rest;
 
-    // Play each row's notes once, the first time it settles in view.
-    if (!hasIO || reduce) return;
-    var played = [];
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting || touched || played.indexOf(e.target) >= 0) return;
-        played.push(e.target);
-        var slot = $('.fly-slot', e.target), items = $$('.hs-list li', e.target), k = 0;
-        if (!slot || !items.length) return;
-        var n = +slot.dataset.fly;
-        if (tour) clearTimeout(tour);
-        (function next() {
-          if (touched) return;
-          if (k >= items.length) { tour = setTimeout(closeAll, 1600); return; }
-          open(n, items[k].dataset.hs);
-          k++;
-          tour = setTimeout(next, 1900);
-        })();
-      });
-    }, { threshold: 0.6 });
-    $$('.fly-row').forEach(function (r) { if ($('.hs-list', r)) io.observe(r); });
+    // Without the travelling phone (small screens with reduced motion, or no JS travel):
+    // each row measures how far the viewport's middle has come through it.
+    if (!root.classList.contains('travel-on')) {
+      var tick = false;
+      var measure = function () {
+        tick = false;
+        var mid = innerHeight / 2, hit = null;
+        Object.keys(rows).forEach(function (n) {
+          var r = rows[n].row.getBoundingClientRect();
+          if (r.top < mid && r.bottom > mid) hit = [n, (mid - r.top) / r.height];
+        });
+        if (hit) rest(hit[0], hit[1]); else rest(null, -1);
+      };
+      addEventListener('scroll', function () { if (!tick) { tick = true; raf(measure); } }, { passive: true });
+      measure();
+    }
   }
 
   /* ---- Stacked cards: a card shrinks a little as the next one slides over it */
@@ -736,6 +733,6 @@
 
   onReady(function () {
     initHeader(); initNav(); initMenu(); initSplit(); initReveal(); initCounters(); initParallax();
-    initTilt(); initAccordion(); initAccent(); initTravel(); initHotspots(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter();
+    initTilt(); initAccordion(); initAccent(); initTravel(); initGuide(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter();
   });
 })();
