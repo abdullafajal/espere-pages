@@ -147,6 +147,96 @@
     req();
   }
 
+  /* ---- "What's this" dots on the app screens ---------------------------------
+         Tap a dot (or hover it with a mouse) and a note says what that part of the
+         screen is. The numbered list beside each phone opens the same dots. The
+         first time a row settles in view, its notes play one after another, so
+         people on phones see them without knowing to tap. */
+  function initHotspots() {
+    if (!$('.hs')) return;
+    // copies inside the travelling phone are for the eye; the originals stay for keyboards
+    $$('.traveller .hs').forEach(function (b) { b.tabIndex = -1; });
+    var touched = false, tour = null;
+    var trs = function () { return $$('.traveller .tr-screen'); };
+
+    // the screen showing slot n right now: the travelling phone's copy, or the slot itself
+    function screenOf(n) {
+      var t = trs();
+      if (root.classList.contains('travel-on') && t[n]) return t[n];
+      var slot = $('.fly-slot[data-fly="' + n + '"]');
+      return slot && $('.phone-screen', slot);
+    }
+    function rowOf(n) {
+      var slot = $('.fly-slot[data-fly="' + n + '"]');
+      return slot && slot.closest('.fly-row');
+    }
+    function closeAll() {
+      $$('.hs.open').forEach(function (b) { b.classList.remove('open'); });
+      $$('.hs-list li.on').forEach(function (li) { li.classList.remove('on'); });
+    }
+    function open(n, k) {
+      closeAll();
+      var sc = screenOf(n), row = rowOf(n);
+      var b = sc && $('.hs[data-n="' + k + '"]', sc);
+      if (b) b.classList.add('open');
+      var li = row && $('.hs-list li[data-hs="' + k + '"]', row);
+      if (li) li.classList.add('on');
+    }
+    function stopTour() {
+      touched = true;
+      if (tour) { clearTimeout(tour); tour = null; }
+    }
+    function slotNumber(b) {
+      var tr = b.closest('.tr-screen');
+      if (tr) return trs().indexOf(tr);
+      var slot = b.closest('.fly-slot');
+      return slot ? +slot.dataset.fly : -1;
+    }
+
+    doc.addEventListener('click', function (e) {
+      var t = e.target;
+      var b = t.closest && t.closest('.hs');
+      if (!b) {
+        if (!(t.closest && t.closest('.hs-list'))) closeAll();
+        return;
+      }
+      stopTour();
+      var was = b.classList.contains('open');
+      if (was) closeAll(); else open(slotNumber(b), b.dataset.n);
+    });
+    $$('.hs-list li').forEach(function (li) {
+      var row = li.closest('.fly-row'), slot = row && $('.fly-slot', row);
+      if (!slot) return;
+      var n = +slot.dataset.fly;
+      function on() { stopTour(); open(n, li.dataset.hs); }
+      li.addEventListener('mouseenter', on);
+      li.addEventListener('click', on);
+      li.addEventListener('mouseleave', closeAll);
+    });
+
+    // Play each row's notes once, the first time it settles in view.
+    if (!hasIO || reduce) return;
+    var played = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting || touched || played.indexOf(e.target) >= 0) return;
+        played.push(e.target);
+        var slot = $('.fly-slot', e.target), items = $$('.hs-list li', e.target), k = 0;
+        if (!slot || !items.length) return;
+        var n = +slot.dataset.fly;
+        if (tour) clearTimeout(tour);
+        (function next() {
+          if (touched) return;
+          if (k >= items.length) { tour = setTimeout(closeAll, 1600); return; }
+          open(n, items[k].dataset.hs);
+          k++;
+          tour = setTimeout(next, 1900);
+        })();
+      });
+    }, { threshold: 0.6 });
+    $$('.fly-row').forEach(function (r) { if ($('.hs-list', r)) io.observe(r); });
+  }
+
   /* ---- Stacked cards: a card shrinks a little as the next one slides over it */
   function initStack() {
     var cards = $$('.stack-card');
@@ -646,6 +736,6 @@
 
   onReady(function () {
     initHeader(); initNav(); initMenu(); initSplit(); initReveal(); initCounters(); initParallax();
-    initTilt(); initAccordion(); initAccent(); initTravel(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter();
+    initTilt(); initAccordion(); initAccent(); initTravel(); initHotspots(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter();
   });
 })();

@@ -826,3 +826,43 @@ html[data-accent="sun"] { --lime: #f7d64a; --lime-2: #f9e077; --lime-3: #c6ab3b;
 .footer-accent .sw-dot { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
 .footer-accent .sw-dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--paper); }
 @media (max-width: 420px) { .accent-pop { right: -52px; } .accent-dots { gap: 6px; } .sw-dot { width: 28px; height: 28px; } }
+
+/* 21. "What's this" dots on the app screens ---------------------------------
+   Numbered dots sit on the screenshot; hover (or tap on a phone) opens a small
+   note that grows in from the dot. The list beside the phone has the same
+   numbers, and pointing at a line opens its dot. */
+.hs-layer { position: absolute; left: 0; right: 0; top: 26px; aspect-ratio: 390 / 844; z-index: 4; pointer-events: none; }
+.hs { position: absolute; left: var(--x); top: var(--y); width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
+.hs::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--lime); animation: hs-pulse 2.6s cubic-bezier(.23, 1, .32, 1) infinite; }
+.hs-n { position: relative; display: grid; place-items: center; width: 20px; height: 20px; margin: 2px; border-radius: 50%; background: var(--ink); color: var(--lime); font: 700 11px/1 var(--font-body); box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(16, 17, 12, .28); transition: transform .2s cubic-bezier(.23, 1, .32, 1), background-color .2s ease, color .2s ease; }
+.hs-tip { position: absolute; top: calc(100% + 8px); left: 50%; width: 196px; margin-left: -98px; padding: 10px 12px 11px; border-radius: 14px; background: var(--ink); color: rgba(244, 243, 236, .86); font-size: 12.5px; line-height: 1.42; text-align: left; box-shadow: 0 14px 30px rgba(16, 17, 12, .3); opacity: 0; transform: translateY(-6px) scale(.95); transform-origin: top center; transition: opacity .16s ease-out, transform .22s cubic-bezier(.23, 1, .32, 1); pointer-events: none; z-index: 3; }
+.hs-tip b { display: block; margin-bottom: 2px; color: var(--lime); font-size: 13px; font-weight: 700; }
+.hs[data-al="l"] .hs-tip { left: -4px; margin-left: 0; transform-origin: top left; }
+.hs[data-al="r"] .hs-tip { left: auto; right: -4px; margin-left: 0; transform-origin: top right; }
+.hs[data-up] .hs-tip { top: auto; bottom: calc(100% + 8px); transform: translateY(6px) scale(.95); transform-origin: bottom center; }
+.hs[data-up][data-al="l"] .hs-tip { transform-origin: bottom left; }
+.hs[data-up][data-al="r"] .hs-tip { transform-origin: bottom right; }
+.hs.open, .hs:focus-visible { z-index: 2; }
+.hs.open .hs-tip, .hs:focus-visible .hs-tip { opacity: 1; transform: none; }
+.hs.open .hs-n, .hs:focus-visible .hs-n { transform: scale(1.12); background: var(--lime); color: var(--ink); }
+.hs.open::before { animation: none; opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hs:hover { z-index: 2; }
+  .hs:hover .hs-tip { opacity: 1; transform: none; }
+  .hs:hover .hs-n { transform: scale(1.12); background: var(--lime); color: var(--ink); }
+}
+@keyframes hs-pulse { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(2); opacity: 0; } }
+.traveller .hs { pointer-events: auto; }
+@media (max-width: 560px) { .hs-tip { width: 176px; margin-left: -88px; font-size: 12px; } }
+
+/* The list beside the phone, numbered like the dots */
+.hs-list li { align-items: flex-start; padding: 8px 10px; margin: 0 -10px; border-radius: 14px; cursor: pointer; transition: background-color .2s ease; }
+.hs-list li > span:last-child { color: var(--muted); }
+.hs-list li b { color: var(--text); font-weight: 700; }
+.hs-list .hs-n { flex: none; width: 24px; height: 24px; margin: 0; font-size: 12px; box-shadow: none; }
+.hs-list li.on { background: var(--card); }
+.hs-list li.on .hs-n { background: var(--lime); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .hs::before { animation: none; opacity: 0; }
+  .hs-tip, .hs-n { transition: none; }
+}
