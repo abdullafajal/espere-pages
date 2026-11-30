@@ -719,7 +719,9 @@ body { position: relative; }
 .tr-screens .tr-screen::before { display: none; }
 .tr-screens .tr-screen.on { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
 @media (min-width: 900px) {
-  .fly-row { grid-template-columns: 1fr 1fr; gap: 72px; min-height: 86vh; }
+  .fly-row { grid-template-columns: 1fr 1fr; gap: 72px; min-height: 120vh; align-items: start; }
+  .fly-row .fly-copy { position: sticky; top: 14vh; }
+  .fly-row .fly-slot { margin-top: 6vh; }
   .fly-row.rev .fly-copy { order: 2; }
 }
 @media (max-width: 899px) {
@@ -826,3 +828,34 @@ html[data-accent="sun"] { --lime: #f7d64a; --lime-2: #f9e077; --lime-3: #c6ab3b;
 .footer-accent .sw-dot { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
 .footer-accent .sw-dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--paper); }
 @media (max-width: 420px) { .accent-pop { right: -52px; } .accent-dots { gap: 6px; } .sw-dot { width: 28px; height: 28px; } }
+
+/* 21. Scroll guide on the app screens ----------------------------------------
+   While the phone rests beside a row, scrolling walks through that screen: the
+   rest of the screen dims, a box springs from one part to the next with its
+   name on a tag, and the matching line in the list beside the phone lights up. */
+.gd-layer { position: absolute; left: 0; right: 0; top: 26px; aspect-ratio: 390 / 844; z-index: 4; pointer-events: none; }
+.gd-box { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 14px; opacity: 0;
+  box-shadow: 0 0 0 2px var(--lime), 0 0 0 999px rgba(16, 17, 12, .5), 0 0 24px rgba(var(--accent-rgb, 200, 230, 74), .55);
+  transition: left .55s cubic-bezier(.34, 1.36, .5, 1), top .55s cubic-bezier(.34, 1.36, .5, 1), width .55s cubic-bezier(.34, 1.36, .5, 1), height .55s cubic-bezier(.34, 1.36, .5, 1), opacity .3s ease-out; }
+.gd-layer.on .gd-box { opacity: 1; }
+.gd-tag { position: absolute; left: -2px; bottom: calc(100% + 7px); display: inline-flex; align-items: center; gap: 6px; max-width: 230px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--lime); color: var(--ink); font: 700 11.5px/1.2 var(--font-body); white-space: nowrap; box-shadow: 0 8px 18px rgba(16, 17, 12, .3); }
+.gd-tag.below { bottom: auto; top: calc(100% + 7px); }
+.gd-n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 10.5px; }
+.gd-t { overflow: hidden; text-overflow: ellipsis; }
+.gd-tag.swap { animation: gd-swap .42s cubic-bezier(.34, 1.36, .5, 1); }
+@keyframes gd-swap { from { opacity: 0; transform: translateY(5px) scale(.92); } }
+
+/* The list beside the phone, numbered like the tags; the current line is lit */
+.hs-list li { position: relative; align-items: flex-start; padding: 9px 12px; margin: 0 -12px; border-radius: 14px; transition: background-color .3s ease, transform .45s cubic-bezier(.34, 1.36, .5, 1), opacity .3s ease; }
+.hs-list li > span:last-child { color: var(--muted); }
+.hs-list li b { color: var(--text); font-weight: 700; }
+.hs-list .hs-n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border-radius: 50%; background: var(--ink); color: var(--lime); font: 700 12px/1 var(--font-body); transition: transform .45s cubic-bezier(.34, 1.36, .5, 1), background-color .25s, color .25s; }
+.guide-on .hs-list li { opacity: .55; }
+.guide-on .hs-list li.on { opacity: 1; background: var(--card); transform: translateX(6px); box-shadow: 0 6px 18px rgba(16, 17, 12, .06); }
+.hs-list li.on .hs-n { background: var(--lime); color: var(--ink); transform: scale(1.12); }
+.hs-list li::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--lime); transform-origin: left; transform: scaleX(0); }
+.hs-list li.on::after { transform: scaleX(var(--fill, 0)); }
+@media (prefers-reduced-motion: reduce) {
+  .gd-box, .hs-list li, .hs-list .hs-n { transition: none; }
+  .gd-tag.swap { animation: none; }
+}
