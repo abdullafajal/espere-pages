@@ -67,6 +67,14 @@
 
 /* 2. Base ------------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
+/* No blue flash on touch (mobile browsers add one); presses show the site's own scale-down instead.
+   Keyboard focus keeps a visible ring; mouse and touch focus don't get the browser's default one. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"], input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--lime-3); outline-offset: 3px; }
+.btn:active, button:active, summary:active, [role="button"]:active { transform: scale(.97); }
+.btn, .chip, .reach-btn, summary { transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
 html {
   overflow-x: clip; /* nothing (glows, orbs) may widen the page on phones */
   -webkit-text-size-adjust: 100%;
