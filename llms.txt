@@ -7,7 +7,7 @@ Espere is built around a few things: adding an expense in seconds (or by scannin
 ## Main pages
 
 - [Home](https://espere.in/): What Espere does, its main features, how group settlements work and the download button.
-- [Home guide](https://espere.in/home-guide.html): Step-by-step guide, with short clips, to setting up and editing the app's Home: the first-time setup, press and hold to edit, small and wide tiles, short and full cards, the main number, and every tile and card explained.
+- [Home guide](https://espere.in/home-guide.html): Step-by-step guide, with short clips, to setting up and editing the app's Home: the first-time setup, hold and drag to move tiles and cards, pull the lime handle to resize (small, wide and large tiles; short and full cards), the main number, and every tile and card explained.
 - [FAQ](https://espere.in/faq.html): Short answers about pricing, open source, group expenses, offline mode, data export and security.
 - [About](https://espere.in/about.html): The mission behind Espere and why it is open source.
 - [Contact Support](https://espere.in/contact.html): A form to report a bug, ask a question or send feedback.
