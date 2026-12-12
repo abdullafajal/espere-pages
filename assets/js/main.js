@@ -23,7 +23,9 @@
          feature row (left, right, left...) and shows that row's screen ------ */
   function initTravel() {
     var slots = $$('.fly-slot');
-    if (slots.length < 2 || reduce) return;
+    // On phones the rows stack, so a phone gliding between them would cover the text: each
+    // row keeps its own phone there.
+    if (slots.length < 2 || reduce || window.matchMedia('(max-width: 899px)').matches) return;
     root.classList.add('travel-on');
 
     var wrap = doc.createElement('div');
@@ -731,8 +733,40 @@
     });
   }
 
+  /* ---- Guide clips: play while on screen, with a pause button ---------------- */
+  function initClips() {
+    var vids = $$('video[data-gv]');
+    if (!vids.length) return;
+    vids.forEach(function (v) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gv-play';
+      v.closest('.gv-wrap').appendChild(btn);
+      v._user = reduce; // with reduced motion, clips wait for a tap
+      function label() { btn.textContent = v.paused ? '\u25B6 Play clip' : '\u275A\u275A Pause clip'; }
+      btn.addEventListener('click', function () {
+        if (v.paused) { v._user = false; v.play(); } else { v._user = true; v.pause(); }
+      });
+      v.addEventListener('play', label);
+      v.addEventListener('pause', label);
+      label();
+    });
+    if (!('IntersectionObserver' in window)) {
+      vids.forEach(function (v) { if (!v._user) v.play(); });
+      return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v._user) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+
   onReady(function () {
     initHeader(); initNav(); initMenu(); initSplit(); initReveal(); initCounters(); initParallax();
-    initTilt(); initAccordion(); initAccent(); initTravel(); initGuide(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter();
+    initTilt(); initAccordion(); initAccent(); initTravel(); initGuide(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter(); initClips();
   });
 })();
