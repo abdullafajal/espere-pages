@@ -15,7 +15,7 @@ Espere is an all-in-one personal finance and expense tracking app. You can track
 - Add in seconds: the add screen opens on a keypad. Type the amount, tap a category, and it is saved. Optional time, payment method (e.g. UPI) and note. Categories can be your own.
 - Scan to save: scan a bill with the camera, or share a payment screenshot or bill to Espere from any app, and the amount is read (OCR) and filled in for you.
 - Home: measured against the month's income. At the top, one main number the person picks (what they can spend a day from now, what's free today, what's left, what they kept or what they spent), shown simple or with Month, Week and Today views. Month shows what is left of the income, a bar of where it went (with a line for how much of the month has gone) and three small numbers. Week shows seven daily bars against the daily share (income / days in the month). Today shows today's spending against today's share and a timeline of the day's buys. Below Add expense, Home is a board the person sets up: small or wide number tiles that each answer one question (daily average, spent today, this week, this month, against last month, biggest spend, most spent on, no-spend days, kept this month, average saving a month, saved this year, best month, saving rate, days under the daily share, left this month, what you can spend a day, income, what friends owe you and what you owe; wide tiles add a small chart), and cards such as Recent, Where it's going, Worth knowing, Split, Keep more, Month pace, This week and a month calendar, each short or full.
-- Make Home yours: a three-step setup the first time (what Espere is for: tracking spending, saving more, splitting with friends or a bit of everything; the main number; the tiles), and Edit Home any time (press and hold, then tap a tile to resize, move, hide it, or add more from a gallery grouped by question). The layout is saved on the phone.
+- Make Home yours: a three-step setup the first time (what Espere is for: tracking spending, saving more, splitting with friends or a bit of everything; the main number; the tiles), and Edit Home any time (press and hold, then tap a tile to resize, move, hide it, or add more from a gallery grouped by question). The layout is saved on the phone. Full step-by-step guide: https://espere.in/home-guide.html
 - Activity: every entry grouped by day, with search and filters (spent, received), and export to CSV.
 - Budgets: a monthly limit per category with progress bars and a warning when you go over.
 - Reports: income vs expenses by month and accumulated savings over the year.
@@ -69,6 +69,7 @@ Espere is a financial tracking tool, not financial advice. Group expenses and se
 ## Pages
 
 - https://espere.in/ (home)
+- https://espere.in/home-guide.html
 - https://espere.in/faq.html
 - https://espere.in/about.html
 - https://espere.in/contact.html
