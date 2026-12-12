@@ -16,7 +16,7 @@ header_tone: dark
     <div class="hero-copy">
       <span class="chip" data-reveal><span class="dot"></span> Guide &middot; 6 steps &middot; Clips from the app</span>
       <h1 data-split>Make Home <span class="hl">yours.</span></h1>
-      <p class="lead" data-reveal data-delay="250">Home is the first screen you see in Espere. You choose what it shows: the big number at the top, small number tiles and bigger cards. Scroll down: the phone follows you and plays each step.</p>
+      <p class="lead" data-reveal data-delay="250">Home is the first screen you see in Espere. You choose what it shows: the big number at the top, small number tiles and bigger cards. Scroll down: each step stops on the phone and plays as you scroll.</p>
       <nav class="gd-toc" aria-label="On this page" data-reveal data-delay="350">
         <a href="#parts">Parts of Home</a>
         <a href="#setup">First-time setup</a>
@@ -31,7 +31,7 @@ header_tone: dark
       </nav>
     </div>
     <div class="hero-visual" data-reveal="scale" data-delay="200">
-      <div class="phone gphone fly-slot" data-fly="0"><div class="phone-screen gscreen"><img src="images/app/home-edit.webp" srcset="images/app/home-edit-480.webp 480w, images/app/home-edit.webp 780w" sizes="300px" alt="Espere Home while editing: dashed outlines and the edit bar" width="390" height="844" fetchpriority="high" decoding="async"></div></div>
+      <div class="phone gphone"><div class="phone-screen gscreen gshot"><img src="images/app/home-edit.webp" srcset="images/app/home-edit-480.webp 480w, images/app/home-edit.webp 780w" sizes="300px" alt="Espere Home while editing: dashed outlines and the edit bar" width="390" height="844" fetchpriority="high" decoding="async"></div></div>
       <div class="float-card fc-1" data-parallax="-0.06"><span class="fc-ico"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span><b>Saved this year</b><small>Made wide</small></span></div>
       <div class="float-card fc-2" data-parallax="0.07"><span class="fc-ico"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span><span><b>Best month</b><small>Added to Home</small></span></div>
       <div class="float-card fc-3" data-parallax="-0.05"><span class="fc-ico"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span><b>Press and hold</b><small>to change anything</small></span></div>
@@ -46,18 +46,43 @@ header_tone: dark
   </div>
 </div>
 
-<section class="section fly-tour" id="steps">
+<section class="gintro" id="steps">
   <div class="container">
     <div class="section-head center">
       <span class="eyebrow" data-reveal>Step by step</span>
       <h2 data-split>Set it up once. Change it any time.</h2>
-      <p class="lead" data-reveal data-delay="200">Each step has a short clip recorded in the app. The finger shows where to tap; the line under it says what is happening.</p>
+      <p class="lead" data-reveal data-delay="200">Keep scrolling: each step stops on the phone and plays as you scroll, with what happens lit up beside it. Scroll back to see it again.</p>
     </div>
-    <article class="fly-row gstep" id="parts">
-      <div class="fly-copy" data-reveal>
+  </div>
+</section>
 
+<nav class="grail" aria-label="Steps">
+  <a href="#parts" data-rail="parts"><b>1</b><span>Parts</span></a>
+  <a href="#setup" data-rail="setup"><b>2</b><span>Setup</span></a>
+  <a href="#edit" data-rail="edit"><b>3</b><span>Edit</span></a>
+  <a href="#add" data-rail="add"><b>4</b><span>Add</span></a>
+  <a href="#main" data-rail="main"><b>5</b><span>Main number</span></a>
+  <a href="#cards" data-rail="cards"><b>6</b><span>Cards</span></a>
+</nav>
+
+<section class="gscene" id="parts" data-scene="shot" style="--caps:7">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 1 &middot; Know your Home</span>
         <h3>The parts of Home</h3>
+        <p class="gscene-lead">Scroll and each part of Home lights up, top to bottom.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1"><span class="hs-n" aria-hidden="true">1</span><span><b>Month, Week, Today</b> Switch how far you look. The pill springs over like the menu bar.</span></li><li data-hs="2"><span class="hs-n" aria-hidden="true">2</span><span><b>Your main number</b> What you can spend a day from now. Or pick what&rsquo;s free today, what&rsquo;s left, what you kept or what you spent.</span></li><li data-hs="3"><span class="hs-n" aria-hidden="true">3</span><span><b>Left and pace</b> What is left of this month&rsquo;s income, and whether you are under or over an even pace.</span></li><li data-hs="4"><span class="hs-n" aria-hidden="true">4</span><span><b>Where the month went</b> Grey parts are your categories, lime is what is left. The line shows how much of the month has gone.</span></li><li data-hs="5"><span class="hs-n" aria-hidden="true">5</span><span><b>Three small numbers</b> Spent, kept so far and what will be left by the end of the month.</span></li><li data-hs="6"><span class="hs-n" aria-hidden="true">6</span><span><b>Add expense</b> Opens the keypad. The button next to it scans a bill.</span></li><li data-hs="7"><span class="hs-n" aria-hidden="true">7</span><span><b>Your tiles</b> Small numbers you chose: what you spend a day, what you save a month, what you saved this year.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen gshot"><img src="images/app/home.webp" srcset="images/app/home-480.webp 480w, images/app/home.webp 780w" sizes="300px" alt="Espere Home: the greeting, the main number with Month, Week and Today, Add expense and the tiles under it" width="390" height="844" loading="lazy" decoding="async"><div class="gd-layer" data-areas="34,90,336,56|26,152,340,74|34,230,330,30|26,264,340,74|34,344,330,58|16,483,358,66|16,551,358,262" data-labels="Month, Week, Today|Your main number|Left and pace|Where the month went|Three small numbers|Add expense|Your tiles"><span class="gd-box"><span class="gd-tag"><b class="gd-n">1</b><span class="gd-t"></span></span></span></div></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; The parts of Home</span>
+
         <p>From top to bottom, Home has four parts. The first two always stay at the top. Everything under them is yours to arrange.</p>
         <ul class="gdots">
           <li><b>Greeting.</b> &ldquo;Good evening&rdquo; with your name, and the bell for reminders. You can turn the greeting off or show only your first name. The bell always stays.</li>
@@ -66,14 +91,27 @@ header_tone: dark
           <li><b>Your board.</b> Number tiles and cards, in the order you like. Small tiles sit two to a row. Wide tiles and cards take the whole row.</li>
         </ul>
         <p class="gnote">Everything on Home is measured against <b>the month&rsquo;s income</b>. Your daily share is that income divided by the days in the month. If you haven&rsquo;t added this month&rsquo;s income, the numbers that need it say &ldquo;Add December&rsquo;s income to see this.&rdquo;</p>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="1"><div class="phone-screen gscreen"><img src="images/app/home.webp" srcset="images/app/home-480.webp 480w, images/app/home.webp 780w" sizes="300px" alt="Espere Home: the greeting, the main number with Month, Week and Today, Add expense and the tiles under it" width="390" height="844" loading="lazy" decoding="async"></div></div>
-    </article>
-    <article class="fly-row rev gstep" id="setup">
-      <div class="fly-copy" data-reveal>
+  </article>
+</div>
 
+<section class="gscene rev" id="setup" data-scene="clip" data-len="24.60" style="--caps:6">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 2 &middot; First time</span>
         <h3>The first-time setup</h3>
+        <p class="gscene-lead">Three quick steps the first time you open Home.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1" data-t="0.00"><span class="hs-n" aria-hidden="true">1</span><span><b>First time: tap Set up Home</b> A dark card on Home invites you. Keep this hides it.</span></li><li data-hs="2" data-t="3.80"><span class="hs-n" aria-hidden="true">2</span><span><b>What do you want Espere for?</b> Pick one of four ready-made Homes.</span></li><li data-hs="3" data-t="6.73"><span class="hs-n" aria-hidden="true">3</span><span><b>Your main number</b> The big number at the top of Home.</span></li><li data-hs="4" data-t="11.87"><span class="hs-n" aria-hidden="true">4</span><span><b>Simple or Detailed</b> One bar, or Month, Week and Today tabs.</span></li><li data-hs="5" data-t="14.40"><span class="hs-n" aria-hidden="true">5</span><span><b>Tap tiles to add or take off</b> Grouped by the question they answer.</span></li><li data-hs="6" data-t="20.20"><span class="hs-n" aria-hidden="true">6</span><span><b>Tap Done</b> Your Home is ready.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen"><video data-scrub muted playsinline preload="none" poster="images/guide/setup.webp" width="480" height="1038" aria-label="The first-time setup: Set up Home, Save more, the main number, Simple, then adding tiles and Done"><source src="images/guide/setup.mp4" type="video/mp4"></video></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; The first-time setup</span>
+
         <p>The first time you open Home, a dark card says <b>&ldquo;Make Home yours&rdquo;</b>. Tap <b>Set up Home</b> to pick everything in three quick steps. Tap <b>Keep this</b> if you like Home as it is; the card goes away.</p>
         <ol class="gsteps">
           <li><b>What do you want Espere for?</b> Pick one. Each choice sets a ready-made Home:
@@ -88,15 +126,27 @@ header_tone: dark
           <li><b>Pick your numbers.</b> Tiles grouped by the question they answer: Spending, Saving, Money, Friends, and Lists for the bigger cards. Tap a tile to add it, tap again to take it off. Each tile shows a real preview with your own numbers.</li>
         </ol>
         <p>Tap <b>Done</b>. Home changes straight away and a note says &ldquo;Home is set up. Press and hold any tile to change it.&rdquo; Use <b>Back</b> to go to an earlier step.</p>
-        <button class="gv-play" type="button" data-clip-btn hidden></button>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="2"><div class="phone-screen gscreen"><video data-gv muted loop playsinline preload="none" poster="images/guide/setup.webp" width="480" height="1137" aria-label="The first-time setup: Set up Home, Save more, the main number, Simple, then adding tiles and Done"><source src="images/guide/setup.mp4" type="video/mp4"></video></div></div>
-    </article>
-    <article class="fly-row gstep" id="edit">
-      <div class="fly-copy" data-reveal>
+  </article>
+</div>
 
+<section class="gscene" id="edit" data-scene="clip" data-len="15.53" style="--caps:6">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 3 &middot; Edit</span>
         <h3>Start editing, move, resize, hide</h3>
+        <p class="gscene-lead">Press and hold anything. One bar shows what you can do.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1" data-t="0.00"><span class="hs-n" aria-hidden="true">1</span><span><b>Press and hold a tile</b> Editing starts and that tile is picked.</span></li><li data-hs="2" data-t="4.07"><span class="hs-n" aria-hidden="true">2</span><span><b>Wide</b> The tile takes the whole row and gets a little chart.</span></li><li data-hs="3" data-t="5.53"><span class="hs-n" aria-hidden="true">3</span><span><b>Move it down, or up</b> One place at a time. Small tiles pair up.</span></li><li data-hs="4" data-t="8.07"><span class="hs-n" aria-hidden="true">4</span><span><b>Small again</b> Half a row, next to another small tile.</span></li><li data-hs="5" data-t="9.33"><span class="hs-n" aria-hidden="true">5</span><span><b>Pick another tile and hide it</b> Hide takes it off Home. Add it back any time.</span></li><li data-hs="6" data-t="12.00"><span class="hs-n" aria-hidden="true">6</span><span><b>Tap Done</b> Every change is already saved.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen"><video data-scrub muted playsinline preload="none" poster="images/guide/edit.webp" width="480" height="1038" aria-label="Press and hold a tile, make it wide, move it down twice, make it small, then hide another tile and tap Done"><source src="images/guide/edit.mp4" type="video/mp4"></video></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; Start editing, move, resize, hide</span>
+
         <p>There are two ways to start:</p>
         <ul class="gdots">
           <li><b>Press and hold</b> anything on Home: a tile, a card, the main number or the Add expense row. That item is picked straight away.</li>
@@ -114,15 +164,27 @@ header_tone: dark
           <li><b>Hide</b> (the crossed-out eye): takes it off Home. You can add it back any time.</li>
         </ul>
         <p>Every change is saved as you make it. Tap <b>Done</b> at the top when you&rsquo;re finished.</p>
-        <button class="gv-play" type="button" data-clip-btn hidden></button>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="3"><div class="phone-screen gscreen"><video data-gv muted loop playsinline preload="none" poster="images/guide/edit.webp" width="480" height="1137" aria-label="Press and hold a tile, make it wide, move it down twice, make it small, then hide another tile and tap Done"><source src="images/guide/edit.mp4" type="video/mp4"></video></div></div>
-    </article>
-    <article class="fly-row rev gstep" id="add">
-      <div class="fly-copy" data-reveal>
+  </article>
+</div>
 
+<section class="gscene rev" id="add" data-scene="clip" data-len="30.60" style="--caps:5">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 4 &middot; Add more</span>
         <h3>Add a tile or card</h3>
+        <p class="gscene-lead">Nineteen tiles and eight cards, grouped by what they answer.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1" data-t="0.00"><span class="hs-n" aria-hidden="true">1</span><span><b>Edit Home at the bottom</b> Scroll to the end of Home and tap it.</span></li><li data-hs="2" data-t="12.47"><span class="hs-n" aria-hidden="true">2</span><span><b>Add a tile or card</b> The dashed button under your board.</span></li><li data-hs="3" data-t="17.13"><span class="hs-n" aria-hidden="true">3</span><span><b>Tabs by question</b> Spending, Saving, Money, Friends and Lists. Tap to add.</span></li><li data-hs="4" data-t="24.40"><span class="hs-n" aria-hidden="true">4</span><span><b>Lists: bigger cards</b> Recent, Where it&rsquo;s going, Keep more and more.</span></li><li data-hs="5" data-t="26.53"><span class="hs-n" aria-hidden="true">5</span><span><b>Save</b> New ones go to the end of Home.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen"><video data-scrub muted playsinline preload="none" poster="images/guide/add.webp" width="480" height="1038" aria-label="Tap Edit Home, then Add a tile or card, add Best month, Saving rate, You owe and Keep more, then Save"><source src="images/guide/add.mp4" type="video/mp4"></video></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; Add a tile or card</span>
+
         <ol class="gsteps">
           <li>Start editing (press and hold, or <b>Edit Home</b>).</li>
           <li>Scroll to the end of your board and tap the dashed <b>Add a tile or card</b> button.</li>
@@ -131,15 +193,27 @@ header_tone: dark
           <li>Tap <b>Save</b>. New ones go at the end of your board; move them where you like. <b>Cancel</b> leaves Home as it was.</li>
         </ol>
         <p class="gnote">Want to start over? While editing, tap <b>Start again with the setup</b> under the board to run the three setup steps again.</p>
-        <button class="gv-play" type="button" data-clip-btn hidden></button>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="4"><div class="phone-screen gscreen"><video data-gv muted loop playsinline preload="none" poster="images/guide/add.webp" width="480" height="1137" aria-label="Tap Edit Home, then Add a tile or card, add Best month, Saving rate, You owe and Keep more, then Save"><source src="images/guide/add.mp4" type="video/mp4"></video></div></div>
-    </article>
-    <article class="fly-row gstep" id="main">
-      <div class="fly-copy" data-reveal>
+  </article>
+</div>
 
+<section class="gscene" id="main" data-scene="clip" data-len="20.13" style="--caps:6">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 5 &middot; The top</span>
         <h3>The main number and the top card</h3>
+        <p class="gscene-lead">The big number at the top, and how the top card looks.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1" data-t="0.00"><span class="hs-n" aria-hidden="true">1</span><span><b>Press and hold the top card</b> Its bar has Simple, Detailed, Change and More.</span></li><li data-hs="2" data-t="2.27"><span class="hs-n" aria-hidden="true">2</span><span><b>Simple</b> Just the number and one bar.</span></li><li data-hs="3" data-t="3.73"><span class="hs-n" aria-hidden="true">3</span><span><b>Detailed</b> Month, Week and Today, with three small numbers.</span></li><li data-hs="4" data-t="5.13"><span class="hs-n" aria-hidden="true">4</span><span><b>Change</b> Pick the big number: five choices.</span></li><li data-hs="5" data-t="10.73"><span class="hs-n" aria-hidden="true">5</span><span><b>More options</b> Colour, tabs and what each view shows.</span></li><li data-hs="6" data-t="14.93"><span class="hs-n" aria-hidden="true">6</span><span><b>Greeting and Add expense</b> Your name, and the style of the Add row.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen"><video data-scrub muted playsinline preload="none" poster="images/guide/main.webp" width="480" height="1038" aria-label="Hold the main number, switch Simple and Detailed, change it to Free today, make the card white, and pick Two buttons for Add expense"><source src="images/guide/main.mp4" type="video/mp4"></video></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; The main number and the top card</span>
+
         <p>Press and hold the top card (or tap it while editing). Its bar has:</p>
         <ul class="gdots">
           <li><b>Simple / Detailed</b>: one bar, or Month, Week and Today tabs with three small numbers.</li>
@@ -162,15 +236,27 @@ header_tone: dark
           <li><b>Add expense</b>: <b>Add + scan</b> (a big button with a scan button), <b>Two buttons</b> (Add expense and Scan receipt side by side), <b>Only Add</b>, or <b>Slim</b> (a lower row with scan).</li>
         </ul>
         <p>Every editor shows a live preview, and has <b>Reset</b> to go back to how it came.</p>
-        <button class="gv-play" type="button" data-clip-btn hidden></button>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="5"><div class="phone-screen gscreen"><video data-gv muted loop playsinline preload="none" poster="images/guide/main.webp" width="480" height="1137" aria-label="Hold the main number, switch Simple and Detailed, change it to Free today, make the card white, and pick Two buttons for Add expense"><source src="images/guide/main.mp4" type="video/mp4"></video></div></div>
-    </article>
-    <article class="fly-row rev gstep" id="cards">
-      <div class="fly-copy" data-reveal>
+  </article>
+</div>
 
+<section class="gscene rev" id="cards" data-scene="clip" data-len="11.20" style="--caps:3">
+  <div class="gscene-pin">
+    <div class="container gscene-grid">
+      <div class="gscene-copy">
         <span class="eyebrow">Step 6 &middot; Cards</span>
         <h3>Change a card</h3>
+        <p class="gscene-lead">Every card has a short look, a full look and its own options.</p>
+        <ol class="show-list hs-list gcaps"><li data-hs="1" data-t="0.00"><span class="hs-n" aria-hidden="true">1</span><span><b>Press and hold a card</b> Cards are edited the same way as tiles.</span></li><li data-hs="2" data-t="3.87"><span class="hs-n" aria-hidden="true">2</span><span><b>Short or Full</b> A quick look, or everything the card has.</span></li><li data-hs="3" data-t="6.87"><span class="hs-n" aria-hidden="true">3</span><span><b>More options</b> Style, what it shows and how many rows.</span></li></ol>
+        <div class="gscene-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="gscene-phone"><div class="phone gphone"><div class="phone-screen gscreen"><video data-scrub muted playsinline preload="none" poster="images/guide/cards.webp" width="480" height="1038" aria-label="Hold Where it's going, switch Full and Short, open More options, pick Tiles and Save"><source src="images/guide/cards.mp4" type="video/mp4"></video></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="container gdetail-wrap">
+  <article class="gdetail gstep" data-reveal>
+    <span class="gdetail-tag">Every detail &middot; Change a card</span>
+
         <p>Pick a card, then:</p>
         <ul class="gdots">
           <li><b>Short</b> for a quick look, <b>Full</b> for everything. For example, Where it&rsquo;s going is one bar with three categories when short, and a list of five with each budget when full.</li>
@@ -184,12 +270,8 @@ header_tone: dark
           </li>
         </ul>
         <p>All eight cards and their options are listed <a href="#all-cards">below</a>.</p>
-        <button class="gv-play" type="button" data-clip-btn hidden></button>
-      </div>
-      <div class="phone gphone fly-slot" data-fly="6"><div class="phone-screen gscreen"><video data-gv muted loop playsinline preload="none" poster="images/guide/cards.webp" width="480" height="1137" aria-label="Hold Where it's going, switch Full and Short, open More options, pick Tiles and Save"><source src="images/guide/cards.mp4" type="video/mp4"></video></div></div>
-    </article>
-  </div>
-</section>
+  </article>
+</div>
 
 <section class="section section-tight" style="padding-top:0">
   <div class="container" style="max-width:1080px">
