@@ -801,8 +801,112 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  /* ---- Guide scenes (home-guide.html): the phone stays put while you scroll through a
+         step; the clip's time follows the scroll (back and forth), the matching line lights
+         up, and on the Home screen a box walks over each part. ----------------------------- */
+  function initScenes() {
+    var scenes = $$('[data-scene]');
+    if (!scenes.length) return;
+    var rail = $('.grail'), railLinks = rail ? $$('a', rail) : [];
+    var S = scenes.map(function (el) {
+      var v = $('video', el), lay = $('.gd-layer', el), items = $$('.gcaps li', el);
+      var o = { el: el, v: v, lay: lay, items: items, cur: -1, loaded: false, target: 0,
+        len: parseFloat(el.dataset.len) || 0,
+        times: items.map(function (li) { return parseFloat(li.dataset.t) || 0; }) };
+      if (lay) {
+        o.areas = lay.dataset.areas.split('|').map(function (a) { return a.split(',').map(Number); });
+        o.labels = lay.dataset.labels.split('|');
+      }
+      if (v) {
+        v.addEventListener('loadedmetadata', function () { seek(o); });
+        v.addEventListener('seeked', function () { seek(o); });
+      }
+      return o;
+    });
+    if (reduce) {
+      S.forEach(function (o) { if (o.v) { o.v.controls = true; o.v.loop = true; o.v.preload = 'metadata'; } });
+      return;
+    }
+    function load(o) {
+      if (o.loaded || !o.v) return;
+      o.loaded = true;
+      o.v.preload = 'auto';
+      o.v.load();
+      // some phones (iOS) only draw frames once the clip has played: start, then stop at once
+      var pr = o.v.play();
+      if (pr && pr.then) pr.then(function () { o.v.pause(); seek(o); }).catch(function () {});
+    }
+    function seek(o) {
+      var v = o.v;
+      if (!v || !v.duration || v.seeking) return;
+      if (!v.paused) v.pause();
+      var t = Math.min(v.duration - 0.05, o.target * v.duration);
+      if (Math.abs(v.currentTime - t) > 0.04) { try { v.currentTime = t; } catch (e) {} }
+    }
+    function box(o, k) {
+      var a = o.areas[k], lay = o.lay, b = $('.gd-box', lay), tag = $('.gd-tag', lay);
+      if (!a) return;
+      lay.classList.add('on');
+      b.style.left = (a[0] / 390 * 100) + '%'; b.style.top = (a[1] / 844 * 100) + '%';
+      b.style.width = (a[2] / 390 * 100) + '%'; b.style.height = (a[3] / 844 * 100) + '%';
+      $('.gd-n', lay).textContent = k + 1;
+      $('.gd-t', lay).textContent = o.labels[k];
+      tag.classList.toggle('below', a[1] < 60);
+      tag.classList.remove('swap'); void tag.offsetWidth; tag.classList.add('swap');
+    }
+    function mark(o, k, fill) {
+      if (o.cur !== k) {
+        o.items.forEach(function (li, i) { li.classList.toggle('on', i === k); });
+        o.cur = k;
+        if (o.lay) box(o, k);
+      }
+      var li = o.items[k];
+      if (li) li.style.setProperty('--fill', Math.max(0, Math.min(1, fill)).toFixed(3));
+    }
+    var tick = false;
+    function frame() {
+      tick = false;
+      var vh = innerHeight, railOn = null, any = false;
+      S.forEach(function (o) {
+        var r = o.el.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+        var inn = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+        o.el.style.setProperty('--in', inn.toFixed(3));
+        o.el.style.setProperty('--p', p.toFixed(4));
+        if (r.top < vh * 2.2 && r.bottom > -vh) load(o);
+        var on = r.top <= vh * 0.5 && r.bottom >= vh * 0.5;
+        o.el.classList.toggle('guide-on', on);
+        if (on) railOn = o.el.id;
+        if (r.top < vh * 1.2 && r.bottom > 0) any = true;
+        var n = o.items.length, k, fill;
+        if (o.v) {
+          o.target = p;
+          seek(o);
+          var len = o.v.duration || o.len || 1, t = p * len;
+          k = 0;
+          for (var i = 0; i < n; i++) if (o.times[i] <= t + 0.01) k = i;
+          var end = k + 1 < n ? o.times[k + 1] : len;
+          fill = (t - o.times[k]) / Math.max(0.01, end - o.times[k]);
+        } else {
+          var x = Math.min(n - 1e-6, p * n);
+          k = Math.floor(x); fill = x - k;
+        }
+        mark(o, k, fill);
+      });
+      if (rail) {
+        var first = S[0].el.getBoundingClientRect(), last = S[S.length - 1].el.getBoundingClientRect();
+        rail.classList.toggle('show', first.top < vh * 0.6 && last.bottom > vh * 0.4);
+        railLinks.forEach(function (a) { a.classList.toggle('on', a.dataset.rail === railOn); });
+      }
+    }
+    function req() { if (!tick) { tick = true; raf(frame); } }
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    frame();
+  }
+
   onReady(function () {
     initHeader(); initNav(); initMenu(); initSplit(); initReveal(); initCounters(); initParallax();
-    initTilt(); initAccordion(); initAccent(); initTravel(); initGuide(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter(); initClips();
+    initTilt(); initAccordion(); initAccent(); initTravel(); initGuide(); initStack(); initOffscreenPause(); initToc(); initContact(); initReachCards(); initFooter(); initClips(); initScenes();
   });
 })();
