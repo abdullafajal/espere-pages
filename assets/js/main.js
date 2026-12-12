@@ -18,6 +18,11 @@
   function raf(fn) { return window.requestAnimationFrame(fn); }
   var hasIO = 'IntersectionObserver' in window;
 
+  /* Guide clips (home-guide.html): one switch for all of them. With reduced motion they
+     wait for a tap. The travelling phone sets clips.tr to the clip it shows. */
+  var clips = { off: reduce, tr: null, sync: function () {} };
+  function playClip(v) { if (!v) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
 
   /* ---- Travelling phone: one phone starts in the hero, then glides to each
          feature row (left, right, left...) and shows that row's screen ------ */
@@ -38,6 +43,13 @@
       var s = $('.phone-screen', slot).cloneNode(true);
       s.classList.add('tr-screen');
       if (k === 0) s.classList.add('on');
+      var vid = $('video', s);
+      if (vid) {
+        // the phone's own copy: plays only while the phone shows this step
+        vid.removeAttribute('data-gv');
+        vid.removeAttribute('aria-label');
+        vid.preload = 'none';
+      }
       var img = $('img', s);
       if (img) {
         img.alt = '';
@@ -108,9 +120,14 @@
           delete im.dataset.src; delete im.dataset.srcset;
         }
       });
+      var was = $('video', screens[cur]);
+      if (was) was.pause();
       screens[cur].classList.remove('on');
       screens[idx].classList.add('on');
       cur = idx;
+      clips.tr = $('video', screens[idx]);
+      if (clips.tr) { try { clips.tr.currentTime = 0; } catch (e) {} if (!clips.off) playClip(clips.tr); }
+      clips.sync();
     }
 
     var pos = null, shown = null, last = 0, running = false;
@@ -274,11 +291,29 @@
     if (!url) return url;
     // app screens: images/app/home.webp (lime) <-> images/app/pink/home.webp
     url = url.replace(/images\/app\/(?:(?:mint|sky|lavender|pink|peach|sun)\/)?/g, 'images/app/' + (name === 'lime' ? '' : name + '/'));
+    // guide clips: images/guide/edit.mp4 (lime) <-> images/guide/pink/edit.mp4
+    url = url.replace(/images\/guide\/(?:(?:mint|sky|lavender|pink|peach|sun)\/)?/g, 'images/guide/' + (name === 'lime' ? '' : name + '/'));
     // logo: images/logo-96.png (lime) <-> images/logo-96-pink.png
     url = url.replace(/images\/logo-96(?:-(?:mint|sky|lavender|pink|peach|sun))?\.png/g, 'images/logo-96' + (name === 'lime' ? '' : '-' + name) + '.png');
     return url;
   }
+  function swapClips(name) {
+    $$('video').forEach(function (v) {
+      var changed = false;
+      var po = v.getAttribute('poster');
+      if (po && po.indexOf('images/guide/') !== -1) { var np = accentUrl(po, name); if (np !== po) { v.setAttribute('poster', np); changed = true; } }
+      $$('source', v).forEach(function (src) {
+        var u = src.getAttribute('src');
+        if (u && u.indexOf('images/guide/') !== -1) { var nu = accentUrl(u, name); if (nu !== u) { src.setAttribute('src', nu); changed = true; } }
+      });
+      if (!changed) return;
+      var playing = !v.paused;
+      // a clip that never started keeps preload="none": load() then only resets it
+      if (playing || v.readyState > 0) { v.load(); if (playing) playClip(v); }
+    });
+  }
   function swapImages(name) {
+    swapClips(name);
     $$('img').forEach(function (img) {
       ['src', 'srcset', 'data-src', 'data-srcset'].forEach(function (attr) {
         var v = img.getAttribute(attr);
@@ -733,33 +768,34 @@
     });
   }
 
-  /* ---- Guide clips: play while on screen, with a pause button ---------------- */
+  /* ---- Guide clips: play while on screen; one Pause / Play switch for all ------- */
   function initClips() {
+    var btns = $$('[data-clip-btn]');
     var vids = $$('video[data-gv]');
     if (!vids.length) return;
-    vids.forEach(function (v) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'gv-play';
-      v.closest('.gv-wrap').appendChild(btn);
-      v._user = reduce; // with reduced motion, clips wait for a tap
-      function label() { btn.textContent = v.paused ? '\u25B6 Play clip' : '\u275A\u275A Pause clip'; }
-      btn.addEventListener('click', function () {
-        if (v.paused) { v._user = false; v.play(); } else { v._user = true; v.pause(); }
-      });
-      v.addEventListener('play', label);
-      v.addEventListener('pause', label);
-      label();
-    });
-    if (!('IntersectionObserver' in window)) {
-      vids.forEach(function (v) { if (!v._user) v.play(); });
-      return;
+    var travel = root.classList.contains('travel-on');
+    var seen = [];
+    function label() {
+      btns.forEach(function (b) { b.textContent = clips.off ? '\u25B6 Play clips' : '\u275A\u275A Pause clips'; });
     }
+    clips.sync = label;
+    function apply() {
+      if (travel) { if (clips.tr) { if (clips.off) clips.tr.pause(); else playClip(clips.tr); } }
+      else vids.forEach(function (v) { if (clips.off || seen.indexOf(v) === -1) v.pause(); else playClip(v); });
+      label();
+    }
+    btns.forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () { clips.off = !clips.off; apply(); });
+    });
+    label();
+    if (travel) return; // the travelling phone plays its own copies
+    if (!hasIO) { seen = vids.slice(); apply(); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { if (!v._user) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
-        else if (!v.paused) v.pause();
+        var v = e.target, i = seen.indexOf(v);
+        if (e.isIntersecting) { if (i === -1) seen.push(v); if (!clips.off) playClip(v); }
+        else { if (i !== -1) seen.splice(i, 1); v.pause(); }
       });
     }, { threshold: 0.35 });
     vids.forEach(function (v) { io.observe(v); });
