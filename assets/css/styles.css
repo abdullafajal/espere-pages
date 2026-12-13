@@ -972,3 +972,30 @@ html.no-motion .gscene-pin { position: static; height: auto; padding: 48px 0; }
 html.no-motion .gscene-copy, html.no-motion .gscene-phone { transform: none; opacity: 1; }
 html.no-motion .gcaps li { position: static; opacity: 1 !important; transform: none !important; }
 html.no-motion .gscene-meter { display: none; }
+
+/* Home page: the wide "Where you spent" card at the top of the small-things grid */
+.mini-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(24px, 3.4vw, 40px); color: inherit; text-decoration: none; }
+.mini-wide h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 10px 0 10px; }
+.mini-wide .b-ico { margin-bottom: 0; }
+.mw-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.mw-copy > .b-ico { margin-bottom: 4px; }
+.mw-new { display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.mw-points { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mw-points li { font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); }
+.mw-map { border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 700 / 520; }
+.mw-map img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 760px) { .mini-wide { grid-template-columns: 1fr; } .mw-map { order: -1; } }
+.place-note { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.place-note .i { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+/* Guide tables on phones: each row becomes a small card (name on top, question, then what it shows) */
+@media (max-width: 600px) {
+  .gtable, .gtable tbody, .gtable tr, .gtable td { display: block; width: 100%; }
+  .gtable thead { display: none; }
+  .gtable { background: transparent; border: 0; }
+  .gtable tbody tr { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; padding: 12px 14px; }
+  .gtable td { border: 0; padding: 2px 0; }
+  .gtable td:first-child { white-space: normal; font-size: 16px; }
+  .gtable td:nth-child(2) { color: var(--text); font-style: italic; }
+  .gtable tr.gsub { background: transparent; border: 0; padding: 14px 2px 6px; }
+  .gtable tr.gsub td { background: transparent; padding: 0; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+}
