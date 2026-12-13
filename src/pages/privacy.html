@@ -39,6 +39,7 @@ body_class: page-privacy
               <li><strong>Account Information:</strong> Name, email address, and profile picture (if provided) when you sign up.</li>
               <li><strong>Financial Data:</strong> Expenses, budgets, bills, and transaction details that you manually input into the app.</li>
               <li><strong>Group Data:</strong> Information about the groups you create or join, and how expenses are split among members.</li>
+              <li><strong>Places (optional, off by default):</strong> If you turn on "Save where I spend" in Settings, Espere reads your phone's location once, only at the moment you add an expense, and saves the place (latitude, longitude and a short name such as "Cyber Hub, Gurugram") with that expense. It is never read in the background or while you walk around. You can take the place off any entry, and turning the setting off stops it. The name comes from your phone's own map service. Places are never shown to friends in a split.</li>
               <li><strong>Device Information:</strong> We use Firebase Cloud Messaging (FCM) to send push notifications. We securely store an anonymous device token to deliver these notifications.</li>
             </ul>
           </div>
@@ -50,6 +51,7 @@ body_class: page-privacy
             <ul>
               <li>To sync your offline expenses to the cloud when you reconnect.</li>
               <li>To accurately calculate group settlements and debts.</li>
+              <li>To show where you spent on a map in Activity, if you turned on places. The map is drawn from OpenStreetMap data with map pictures from CARTO, which see only the map area being shown, not your entries.</li>
               <li>To send you important notifications regarding group invites or expense updates.</li>
             </ul>
             <div class="callout">
