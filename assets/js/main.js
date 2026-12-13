@@ -28,9 +28,9 @@
          feature row (left, right, left...) and shows that row's screen ------ */
   function initTravel() {
     var slots = $$('.fly-slot');
-    // On phones the rows stack, so a phone gliding between them would cover the text: each
-    // row keeps its own phone there.
-    if (slots.length < 2 || reduce || window.matchMedia('(max-width: 899px)').matches) return;
+    // Phones too: the rows stack, so between two rows the phone swings aside and shrinks
+    // while it passes the text (see target()).
+    if (slots.length < 2 || reduce) return;
     root.classList.add('travel-on');
 
     var wrap = doc.createElement('div');
@@ -100,8 +100,9 @@
       if (vw < 900) {
         // phones: rows are stacked, so swing aside and shrink while passing the text
         var side = i % 2 ? -1 : 1;
-        tg.x += side * arc * vw * 0.42;
-        tg.s = (w / baseW) * (1 - 0.64 * arc);
+        tg.x += side * arc * vw * 0.5;
+        tg.s = (w / baseW) * (1 - 0.7 * arc);
+        tg.o = 1 - 0.6 * arc; // and fades, so the words it passes stay readable
         dir = side;
       }
       tg.r = dir * arc * 7;
@@ -134,14 +135,16 @@
     function paint() {
       // skip the write when nothing visible changed
       if (shown && Math.abs(shown.x - pos.x) < 0.05 && Math.abs(shown.y - pos.y) < 0.05 &&
-          Math.abs(shown.s - pos.s) < 0.0002 && Math.abs(shown.r - pos.r) < 0.01) return;
-      shown = { x: pos.x, y: pos.y, s: pos.s, r: pos.r };
+          Math.abs(shown.s - pos.s) < 0.0002 && Math.abs(shown.r - pos.r) < 0.01 && Math.abs(shown.o - pos.o) < 0.005) return;
+      shown = { x: pos.x, y: pos.y, s: pos.s, r: pos.r, o: pos.o };
+      phone.style.opacity = pos.o >= 0.995 ? '' : pos.o.toFixed(3);
       phone.style.transform = 'translate3d(' + (pos.x - baseW / 2).toFixed(2) + 'px,' + (pos.y - baseH / 2).toFixed(2) +
         'px,0) rotate(' + pos.r.toFixed(3) + 'deg) scale(' + pos.s.toFixed(4) + ')';
     }
     function frame(now) {
       var tg = target();
-      if (!pos) pos = { x: tg.x, y: tg.y, s: tg.s, r: tg.r };
+      if (tg.o === undefined) tg.o = 1;
+      if (!pos) pos = { x: tg.x, y: tg.y, s: tg.s, r: tg.r, o: tg.o };
       var dt = last ? Math.min(64, now - last) : 16;
       last = now;
       var k = 1 - Math.exp(-dt / 110); // ~110 ms to cover most of the gap
@@ -149,9 +152,10 @@
       pos.y += (tg.y - pos.y) * k;
       pos.s += (tg.s - pos.s) * k;
       pos.r += (tg.r - pos.r) * k;
+      pos.o += (tg.o - pos.o) * k;
       var moving = Math.abs(tg.x - pos.x) > 0.15 || Math.abs(tg.y - pos.y) > 0.15 ||
         Math.abs(tg.s - pos.s) > 0.0004 || Math.abs(tg.r - pos.r) > 0.02;
-      if (!moving) { pos.x = tg.x; pos.y = tg.y; pos.s = tg.s; pos.r = tg.r; }
+      if (!moving) { pos.x = tg.x; pos.y = tg.y; pos.s = tg.s; pos.r = tg.r; pos.o = tg.o; }
       paint();
       show(tg.idx);
       if (window.__flyRest) { if (tg.rest) window.__flyRest(tg.rest[0], tg.rest[1]); else window.__flyRest(null, -1); }
@@ -808,6 +812,8 @@
     var scenes = $$('[data-scene]');
     if (!scenes.length) return;
     var rail = $('.grail'), railLinks = rail ? $$('a', rail) : [];
+    // Phones and smaller screens: the same steps as a bar at the bottom.
+    var bar = $('.gbar'), barLinks = bar ? $$('a', bar) : [], barOn = null;
     var S = scenes.map(function (el) {
       var v = $('video', el), lay = $('.gd-layer', el), items = $$('.gcaps li', el);
       var o = { el: el, v: v, lay: lay, items: items, cur: -1, loaded: false, target: 0,
@@ -897,6 +903,20 @@
         var first = S[0].el.getBoundingClientRect(), last = S[S.length - 1].el.getBoundingClientRect();
         rail.classList.toggle('show', first.top < vh * 0.6 && last.bottom > vh * 0.4);
         railLinks.forEach(function (a) { a.classList.toggle('on', a.dataset.rail === railOn); });
+      }
+      if (bar) {
+        var f = S[0].el.getBoundingClientRect(), l = S[S.length - 1].el.getBoundingClientRect();
+        bar.classList.toggle('show', f.top < vh * 0.6 && l.bottom > vh * 0.5);
+        if (railOn && railOn !== barOn) {
+          barOn = railOn;
+          barLinks.forEach(function (a) {
+            var on = a.dataset.rail === railOn;
+            a.classList.toggle('on', on);
+            if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+            // keep the step in view inside the bar
+            if (on) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        }
       }
     }
     function req() { if (!tick) { tick = true; raf(frame); } }
