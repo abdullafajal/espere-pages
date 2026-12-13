@@ -999,3 +999,15 @@ html.no-motion .gscene-meter { display: none; }
   .gtable tr.gsub { background: transparent; border: 0; padding: 14px 2px 6px; }
   .gtable tr.gsub td { background: transparent; padding: 0; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
 }
+
+/* Guide: the steps as a bar at the bottom (below 1320px; the side rail takes over above) */
+.gbar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; gap: 4px; max-width: calc(100vw - 32px); padding: 5px; border-radius: 999px; background: var(--ink); box-shadow: 0 10px 30px rgba(16, 17, 12, .28); overflow-x: auto; scrollbar-width: none; transform: translate3d(-50%, 24px, 0); opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .45s var(--ease); }
+.gbar::-webkit-scrollbar { display: none; }
+.gbar.show { opacity: 1; transform: translate3d(-50%, 0, 0); pointer-events: auto; }
+.gbar a { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px 0 6px; border-radius: 999px; color: rgba(245, 246, 242, .62); font-size: 13px; font-weight: 700; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background .35s cubic-bezier(.34, 1.36, .5, 1), color .25s; }
+.gbar a b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(245, 246, 242, .12); color: inherit; font-size: 12px; }
+.gbar a.on { background: var(--lime); color: var(--ink); }
+.gbar a.on b { background: var(--ink); color: var(--lime); }
+.gbar a:not(.on) span { font-weight: 600; }
+@media (min-width: 1320px) { .gbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gbar { transition: opacity .2s; } }

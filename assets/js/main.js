@@ -808,6 +808,8 @@
     var scenes = $$('[data-scene]');
     if (!scenes.length) return;
     var rail = $('.grail'), railLinks = rail ? $$('a', rail) : [];
+    // Phones and smaller screens: the same steps as a bar at the bottom.
+    var bar = $('.gbar'), barLinks = bar ? $$('a', bar) : [], barOn = null;
     var S = scenes.map(function (el) {
       var v = $('video', el), lay = $('.gd-layer', el), items = $$('.gcaps li', el);
       var o = { el: el, v: v, lay: lay, items: items, cur: -1, loaded: false, target: 0,
@@ -897,6 +899,20 @@
         var first = S[0].el.getBoundingClientRect(), last = S[S.length - 1].el.getBoundingClientRect();
         rail.classList.toggle('show', first.top < vh * 0.6 && last.bottom > vh * 0.4);
         railLinks.forEach(function (a) { a.classList.toggle('on', a.dataset.rail === railOn); });
+      }
+      if (bar) {
+        var f = S[0].el.getBoundingClientRect(), l = S[S.length - 1].el.getBoundingClientRect();
+        bar.classList.toggle('show', f.top < vh * 0.6 && l.bottom > vh * 0.5);
+        if (railOn && railOn !== barOn) {
+          barOn = railOn;
+          barLinks.forEach(function (a) {
+            var on = a.dataset.rail === railOn;
+            a.classList.toggle('on', on);
+            if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+            // keep the step in view inside the bar
+            if (on) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+          });
+        }
       }
     }
     function req() { if (!tick) { tick = true; raf(frame); } }
