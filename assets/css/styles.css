@@ -299,6 +299,10 @@ body.menu-open .header-inner { box-shadow: none; -webkit-backdrop-filter: none; 
 .mm-legal a:hover { background: rgba(244, 243, 236, .08); }
 .mm-legal a[aria-current="page"] { background: var(--lime); border-color: var(--lime); color: var(--ink); font-weight: 600; }
 .mm-cta { margin-top: auto; align-self: stretch; }
+/* A tall menu (short phones) scrolls: nothing in it may shrink, and the button keeps a gap
+   above it instead of sliding over Legal. */
+.mobile-menu > * { flex-shrink: 0; }
+.mm-legal { margin-bottom: 28px; }
 .mobile-menu > .mm-label, .mobile-menu > .mm-link, .mobile-menu > .mm-legal, .mobile-menu > .mm-cta {
   opacity: 0; transform: translateY(24px); transition: opacity .5s var(--ease), transform .6s var(--ease);
 }
