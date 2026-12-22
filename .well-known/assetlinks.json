@@ -8,4 +8,16 @@
       "20:FE:40:7C:25:8D:B2:B8:E8:0D:8C:33:DB:68:38:6E:43:D1:6C:01:71:55:4C:08:38:99:C7:4F:EA:B8:10:EB"
     ]
   }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "in.espere.app",
+    "sha256_cert_fingerprints": [
+      "E2:09:29:32:21:0C:E2:7F:62:93:1F:72:6A:77:8B:96:9D:97:53:AF:AB:8C:FC:44:5F:61:8B:78:3A:FF:80:C7",
+      "9E:9F:57:D7:34:CA:F9:C6:A3:BA:D2:D4:C2:CC:F8:5E:05:67:36:CF:86:1A:2A:E9:E3:6E:0A:60:B7:47:E0:91",
+      "E6:69:6E:CA:C7:E8:BE:71:C0:87:93:EF:69:D6:A5:C4:CB:D4:B0:64:9C:8A:6F:68:97:37:1B:CE:C9:D0:21:00"
+    ]
+  }
 }]
