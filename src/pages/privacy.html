@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy - How Espere Protects Your Data
-description: How Espere collects, uses and protects your data: no data selling, encrypted storage, offline-first design and full export and deletion rights.
+description: How Espere collects, uses and protects your data: no data selling, HTTPS everywhere, the login key kept in secure storage, offline-first design, export and deletion.
 path: privacy.html
 nav: privacy
 body_class: page-privacy
@@ -36,13 +36,13 @@ body_class: page-privacy
           <div class="prose">
             <p>We collect information to provide you with a seamless financial tracking experience:</p>
             <ul>
-              <li><strong>Account Information:</strong> Name, email address, and profile picture (if provided) when you sign up.</li>
+              <li><strong>Account Information:</strong> Name, username, email address, and profile picture (if you add one) when you sign up. If you sign in with Google, Google shares your name and email address with us.</li>
               <li><strong>Financial Data:</strong> Expenses, budgets, bills, and transaction details that you manually input into the app.</li>
               <li><strong>Group Data:</strong> Information about the groups you create or join, and how expenses are split among members.</li>
               <li><strong>Places (optional, off by default):</strong> If you turn on "Save where I spend" in Settings, Espere reads your phone's location once, only at the moment you add an expense, and saves the place (latitude, longitude and a short name such as "Cyber Hub, Gurugram") with that expense. It is never read in the background or while you walk around. You can take the place off any entry, and turning the setting off stops it. The name comes from your phone's own map service. Places are never shown to friends in a split.</li>
               <li><strong>Auto-track payments (optional, off by default):</strong> If you turn it on and allow notification access, Espere reads the notifications that payment and bank apps show on your phone, to spot payments. That text is read on your phone only and is never sent to us. Only the payments you keep become entries (amount, who you paid, time), the same as typing them in. You can turn it off any time in Settings.</li>
               <li><strong>Receipt scanning:</strong> When you scan a bill or share a payment screenshot, the text is read on your phone. The picture is not uploaded; only the entry you save is.</li>
-              <li><strong>Device Information:</strong> We use Firebase Cloud Messaging (FCM) to send push notifications. We securely store an anonymous device token to deliver these notifications.</li>
+              <li><strong>Device Information:</strong> We use Firebase Cloud Messaging (FCM) to send push notifications. We store a device token that lets us deliver them to your phone, and delete it when you log out or delete your account.</li>
             </ul>
           </div>
         </section>
@@ -68,21 +68,22 @@ body_class: page-privacy
             <p>Because Espere is designed for group expense splitting, some of your data is shared with other users by design:</p>
             <ul>
               <li>When you add an expense to a group, all members of that group can see the expense details and who paid for it.</li>
-              <li>Your profile name and email are visible to people you invite to groups.</li>
-              <li>Outside of the groups you explicitly join, your data is completely private.</li>
+              <li>Your name, username and email are visible to people in your groups and to friends you add. Other Espere users can find you by your username or email to add you as a friend or invite you to a group.</li>
+              <li>Your own entries, budgets, savings and places are never shown to other users.</li>
+              <li>We use a few service providers to run Espere: PythonAnywhere hosts our server and database, Google Firebase delivers push notifications, Google handles "Sign in with Google", and the map pictures come from OpenStreetMap (which sees only the map area being shown, not your entries). They process data only to provide these services to us.</li>
             </ul>
           </div>
         </section>
         <section class="doc-sec" id="s4" data-reveal>
           <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h2>4. Data Security & Storage</h2></div>
           <div class="prose">
-            <p>We implement industry-standard encryption protocols to protect your data in transit (via HTTPS) and at rest. Because Espere utilizes an <strong>Offline-First Architecture</strong>, a local copy of your data is securely stored on your device using encrypted local databases. You are responsible for keeping your physical device secure.</p>
+            <p>Everything sent between the app and our server is encrypted in transit with HTTPS. On our server your data sits in a database that only we can access; it is not separately encrypted at rest. Because Espere works offline, a copy of your data is also kept in the app's private storage on your phone, which other apps cannot read. The key that keeps you signed in is stored in Android's secure, Keystore-backed storage, and Auto-track's queue of payment notifications is encrypted. The rest of the copy on your phone is not separately encrypted, so please keep your phone locked.</p>
           </div>
         </section>
         <section class="doc-sec" id="s5" data-reveal>
           <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></span><h2>5. Open Source Transparency</h2></div>
           <div class="prose">
-            <p>Espere is proudly Open Source. This means our codebase is publicly available for auditing. Any developer can inspect our code on GitHub to verify exactly how data is handled and ensure there are no hidden trackers or malicious data collection practices.</p>
+            <p>Espere is proudly Open Source. This means our codebase is publicly available for auditing. Any developer can inspect our code on GitHub to see exactly how data is handled, what is sent to our server and to the services above, and that nothing else is collected.</p>
           </div>
         </section>
         <section class="doc-sec" id="s6" data-reveal>
@@ -90,7 +91,7 @@ body_class: page-privacy
           <div class="prose">
             <p>You have total ownership of your data. At any time, you can:</p>
             <ul>
-              <li><strong>Export your data:</strong> Generate high-fidelity PDF reports of all your personal and group expenses.</li>
+              <li><strong>Export your data:</strong> In the app, open Activity and tap the share button to export your entries as a CSV file.</li>
               <li><strong>Delete your account:</strong> In the app, open Settings → Delete account (or see <a href="delete-account.html">how to delete your account</a>). You are signed out on every phone at once. Your account and everything in it (entries, budgets, savings, places, photo, Split groups you made, and your share in other groups) are deleted for good 30 days later. Signing in again within those 30 days cancels the deletion. We keep nothing after that, except what the law requires.</li>
             </ul>
           </div>
