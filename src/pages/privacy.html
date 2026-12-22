@@ -24,9 +24,10 @@ body_class: page-privacy
           <a href="#s1">1. Information We Collect</a>
           <a href="#s2">2. How We Use Your Data</a>
           <a href="#s3">3. Information Sharing</a>
-          <a href="#s4">4. Data Security & Storage</a>
-          <a href="#s5">5. Open Source Transparency</a>
-          <a href="#s6">6. Your Rights & Data Export</a>
+          <a href="#s4">4. Advertising</a>
+          <a href="#s5">5. Data Security & Storage</a>
+          <a href="#s6">6. Open Source Transparency</a>
+          <a href="#s7">7. Your Rights & Data Export</a>
         </div>
       </aside>
       <div>
@@ -49,7 +50,7 @@ body_class: page-privacy
         <section class="doc-sec" id="s2" data-reveal>
           <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h2>2. How We Use Your Data</h2></div>
           <div class="prose">
-            <p>Your data is used strictly to make Espere work for you:</p>
+            <p>The data you put in Espere is used only to make Espere work for you, never for advertising:</p>
             <ul>
               <li>To sync your offline expenses to the cloud when you reconnect.</li>
               <li>To accurately calculate group settlements and debts.</li>
@@ -70,24 +71,39 @@ body_class: page-privacy
               <li>When you add an expense to a group, all members of that group can see the expense details and who paid for it.</li>
               <li>Your name, username and email are visible to people in your groups and to friends you add. Other Espere users can find you by your username or email to add you as a friend or invite you to a group.</li>
               <li>Your own entries, budgets, savings and places are never shown to other users.</li>
-              <li>We use a few service providers to run Espere: PythonAnywhere hosts our server and database, Google Firebase delivers push notifications, Google handles "Sign in with Google", and the map pictures come from OpenStreetMap (which sees only the map area being shown, not your entries). They process data only to provide these services to us.</li>
+              <li>We use a few service providers to run Espere: PythonAnywhere hosts our server and database, Google Firebase delivers push notifications, Google handles "Sign in with Google", and the map pictures come from OpenStreetMap (which sees only the map area being shown, not your entries). They process data to provide these services to us.</li>
+              <li>The Google Play app also shows ads through Google AdMob, which collects some technical data itself. See <a href="#s4">Advertising</a>.</li>
             </ul>
           </div>
         </section>
         <section class="doc-sec" id="s4" data-reveal>
-          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h2>4. Data Security & Storage</h2></div>
+          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><h2>4. Advertising</h2></div>
+          <div class="prose">
+            <p>The Espere app from Google Play shows a small number of ads through Google AdMob: one small banner, marked "Ad", at the bottom of Reports. The app you download from this website has no ads.</p>
+            <ul>
+              <li><strong>What Espere gives advertisers:</strong> nothing about you or your money. We never give Google AdMob or any advertiser your expenses, amounts, payees, categories, budgets, notification content, receipts, saved places, name, email or account.</li>
+              <li><strong>What Google's ad software collects itself:</strong> when an ad may be shown, the Google Mobile Ads software in the app collects and shares your phone's IP address (which can be used to estimate your general location), your interactions with the app and the ad (such as app launches and taps), diagnostic information (such as crash logs, launch time and energy use), and device identifiers (such as the app set ID and, if applicable, identifiers related to accounts signed in on the phone). Google uses this for advertising, analytics and fraud prevention, and encrypts it in transit.</li>
+              <li><strong>Advertising ID:</strong> Espere does not ask Android for permission to use your advertising ID.</li>
+              <li><strong>Non-personalised ads only:</strong> we ask Google only for ads that are not based on your past behaviour. They can still use general information such as your approximate area (city level).</li>
+              <li><strong>Your choices:</strong> where the law asks for it, Espere asks for your consent before Google's ad software starts, and you can change your answer in Settings → Privacy choices. Without that consent no ad is shown.</li>
+            </ul>
+            <p>Read more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</p>
+          </div>
+        </section>
+        <section class="doc-sec" id="s5" data-reveal>
+          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h2>5. Data Security & Storage</h2></div>
           <div class="prose">
             <p>Everything sent between the app and our server is encrypted in transit with HTTPS. On our server your data sits in a database that only we can access; it is not separately encrypted at rest. Because Espere works offline, a copy of your data is also kept in the app's private storage on your phone, which other apps cannot read. The key that keeps you signed in is stored in Android's secure, Keystore-backed storage, and Auto-track's queue of payment notifications is encrypted. The rest of the copy on your phone is not separately encrypted, so please keep your phone locked.</p>
           </div>
         </section>
-        <section class="doc-sec" id="s5" data-reveal>
-          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></span><h2>5. Open Source Transparency</h2></div>
+        <section class="doc-sec" id="s6" data-reveal>
+          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></span><h2>6. Open Source Transparency</h2></div>
           <div class="prose">
-            <p>Espere is proudly Open Source. This means our codebase is publicly available for auditing. Any developer can inspect our code on GitHub to see exactly how data is handled, what is sent to our server and to the services above, and that nothing else is collected.</p>
+            <p>Espere is proudly Open Source. This means our codebase is publicly available for auditing. Any developer can inspect our code on GitHub to see exactly how data is handled, what is sent to our server and to the services named in this policy. Google's own software for ads, sign-in and notifications is not open source; it is covered by Google's privacy policy.</p>
           </div>
         </section>
-        <section class="doc-sec" id="s6" data-reveal>
-          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-export"/></svg></span><h2>6. Your Rights & Data Export</h2></div>
+        <section class="doc-sec" id="s7" data-reveal>
+          <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-export"/></svg></span><h2>7. Your Rights & Data Export</h2></div>
           <div class="prose">
             <p>You have total ownership of your data. At any time, you can:</p>
             <ul>

@@ -1,0 +1,4 @@
+# Who may sell ads in Espere (https://support.google.com/admob/answer/9363762).
+# Placeholder: replace this line with the snippet from AdMob -> Apps -> app-ads.txt, then run
+# build.py. The file goes live at https://espere.in/app-ads.txt only once the id is real.
+google.com, pub-0000000000000000, DIRECT

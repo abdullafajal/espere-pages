@@ -31,6 +31,8 @@ Never edit the root `*.html` files by hand: they are overwritten by the build.
 
 ## Notes
 
+* `src/app-ads.txt` holds a placeholder. `build.py` writes `app-ads.txt` to the site root only once it
+  has a real AdMob publisher id, so the placeholder never goes live.
 * `espere.apk` is committed by the **Publish website APK** workflow in
   [`espere_app`](https://github.com/abdullafajal/espere_app) on every release (push to its
   `main`). Don't replace it by hand: a build signed with another key can't be installed over
