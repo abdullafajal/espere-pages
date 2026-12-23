@@ -59,12 +59,15 @@ A: No, not unless you turn on "Save where I spend" in Settings (off by default).
 Q: Is my financial data secure?
 A: Your data is encrypted in transit with HTTPS. On our server it sits in a database only we can access, and on your phone in the app's private storage, with the sign-in key in Android's secure storage. It is not separately encrypted at rest, so keep your phone locked.
 
+Q: Does Espere show ads?
+A: The app from Google Play shows one small banner, marked Ad, at the bottom of Reports. It is never personalised, and advertisers never get your expenses, notifications or places. The app you download from this website has no ads.
+
 Q: Do you sell my data?
 A: No. Espere is an open-source, user-first platform and does not sell personal or financial data to third-party advertisers or data brokers.
 
 ## Privacy in short
 
-Espere does not sell personal or financial data. Data is encrypted in transit (HTTPS); the sign-in key is kept in Android's secure storage. Location is optional, off by default, and read only when you add an expense. The code is open source so the behaviour can be verified. You have the right to export your data and to delete it. Full policy: https://espere.in/privacy.html
+Espere does not sell personal or financial data. The Google Play app shows one small non-personalised Google AdMob banner in Reports; no financial data, notification content or places go to advertisers, and the website app has no ads. Data is encrypted in transit (HTTPS); the sign-in key is kept in Android's secure storage. Location is optional, off by default, and read only when you add an expense. The code is open source so the behaviour can be verified. You have the right to export your data and to delete it. Full policy: https://espere.in/privacy.html
 
 ## Terms in short
 

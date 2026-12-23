@@ -212,6 +212,17 @@ def minify_css(css):
     return css.strip() + "\n"
 
 
+def write_app_ads():
+    """src/app-ads.txt goes to the site root only once it holds a real AdMob publisher id."""
+    text = read(SRC / "app-ads.txt")
+    ids = re.findall(r"^google\.com, pub-(\d{16}),", text, re.M)
+    out = ROOT / "app-ads.txt"
+    if ids and all(int(i) for i in ids):
+        out.write_text(text, encoding="utf-8")
+    else:
+        out.unlink(missing_ok=True)
+
+
 def main():
     partials = {p.stem: read(p) for p in (SRC / "partials").glob("*.html")}
     built, sitemap = [], []
@@ -242,6 +253,7 @@ def main():
         built.append(page.name)
         if "noindex" not in meta["robots"]:
             sitemap.append((SITE + meta["path"], lastmod(page)))
+    write_app_ads()
     write_sitemap(sorted(sitemap, key=lambda e: (e[0] != SITE, e[0])))
     print("Built:", ", ".join(built), "+ sitemap.xml (CSS inlined: %d KB)" % (len(inline_css) // 1024))
 
