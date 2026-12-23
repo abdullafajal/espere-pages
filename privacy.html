@@ -266,6 +266,7 @@
           <div class="doc-head"><span class="b-ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h2>4. Data Security & Storage</h2></div>
           <div class="prose">
             <p>Everything sent between the app and our server is encrypted in transit with HTTPS. On our server your data sits in a database that only we can access; it is not separately encrypted at rest. Because Espere works offline, a copy of your data is also kept in the app's private storage on your phone, which other apps cannot read. The key that keeps you signed in is stored in Android's secure, Keystore-backed storage, and Auto-track's queue of payment notifications is encrypted. The rest of the copy on your phone is not separately encrypted, so please keep your phone locked.</p>
+            <p><strong>End-to-end encryption (optional):</strong> You can turn this on in the app under Settings → Security. Your entries, notes, places, budgets, savings and own categories are then locked on your phone before they are saved on our server, and we cannot read them. Your name, email, photo, currency, how many entries you have and when they change, and everything in Split stay readable to us, because Split has to show friends what they owe. Older backups can still hold entries from before you turned it on until they are deleted. Only your phones and your recovery code can open your entries: if you lose both, nobody can get them back, including us.</p>
           </div>
         </section>
         <section class="doc-sec" id="s5" data-reveal>
